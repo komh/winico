@@ -23,23 +23,20 @@ Os2IconMgr12* WiconMgr::codecOs2Icon12(){
            << width << "x" << width << "x" << imagenWin->getBitsXPixel()
            << ", ";
 
-      switch(width){
-         case 0:
-            cout << "Not supported !!!" << endl;
-            break;
-
-         default:{
-            cout << "Converting..." << endl;
-
-            Os2Icon12 *newIconWarp = new Os2Icon12(imagenWin);
-            //Agrego al manager la imagen del icono
-            iconoWarp->addImage(newIconWarp);
-            //Dependiendo de si es una imagen de 16 o 32 se crea una imagen ya sea de 20 o 40
-            if(width == 16 || width == 32)
-               iconoWarp->addImageGrande(newIconWarp);
-            break;
-         }
+      if( width == 0 || imagenWin->getBitsXPixel() > 32 /* .PNG ? */ )
+      {
+        cout << "Not supported !!!" << endl;
+        continue;
       }
+
+      cout << "Converting..." << endl;
+
+      Os2Icon12 *newIconWarp = new Os2Icon12(imagenWin);
+      //Agrego al manager la imagen del icono
+      iconoWarp->addImage(newIconWarp);
+      //Dependiendo de si es una imagen de 16 o 32 se crea una imagen ya sea de 20 o 40
+      if(width == 16 || width == 32)
+         iconoWarp->addImageGrande(newIconWarp);
    }
    iconoWarp->setNumImages();
    return iconoWarp;

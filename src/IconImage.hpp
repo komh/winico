@@ -9,6 +9,9 @@ class IconImage{
       IconImage();
       IconImage(PBYTE pImgData){
          icHeader = (BitmapHeader *)pImgData;
+         // .PNG is not supported
+         if(icHeader->getBiBitCount() > 32)
+            return;
          //Calculates the number of bytes of this image
          numBytesInImg = ((icHeader->getBiHeight()/2)*icHeader->getBiWidth()*icHeader->getBiBitCount())/8;
          if(getBitsXPixel() < 24){
